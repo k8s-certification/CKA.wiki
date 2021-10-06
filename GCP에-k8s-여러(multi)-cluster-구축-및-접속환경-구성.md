@@ -51,8 +51,8 @@
   * `cp .kube/config ~ubuntu/kubeconfig && chown ubuntu:ubuntu ~ubuntu/kubeconfig`
 ***
 
-#### 3. 여러(multi) cluster 접속환경 구축   
-##### 3.1 vm간 ssh 설정 (기본 계정 ubuntu 활용)
+### 3. 여러(multi) cluster 접속환경 구축   
+#### 3.1 vm간 ssh 설정 (기본 계정 ubuntu 활용)
 * cka-console에 접속하여 /etc/hosts 파일 수정한다.
   * 'gcloud compute ssh ubuntu@cka-console`
   * `sudo vi ~/etc/hosts`
@@ -78,7 +78,7 @@
 * cka-console에서 각 시스템에 ssh로 접속한다.
   * `ssh k8s-master`
 
-##### 3.2 console-vm에 multi-cluster 접속환경 구축
+#### 3.2 console-vm에 multi-cluster 접속환경 구축
 * kubectl 설치 (참고 : https://kubernetes.io/ko/docs/tasks/access-application-cluster/configure-access-multiple-clusters/)
   * `curl -LO https://dl.k8s.io/release/v1.21.0/bin/linux/amd64/kubectl`
   * `sudo install -o root -g root -m 0755 kubectl /usr/local/bin/kubectl`
