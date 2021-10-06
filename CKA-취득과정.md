@@ -10,9 +10,10 @@
   * https://www.examslocal.com/
 * 참고 URL : https://daintree.tistory.com/11?category=886935
 
-### 3.모의시험으로 실제 시험 준비
-* Udemy 모의시험
+### 3.모의시험으로 실력체크
+* Udemy 강의 모의시험
 * https://killer.sh/ 시뮬레이터 [CKA 구매자에 한하여 2회 무료제공] 
+* 실제 시험현황 Youtube 확인 : https://www.youtube.com/watch?v=9UqkWcdy140
 
 ### 4.원격 시험
 * 사방이 막힌 조용한 장소 예약.    (https://docs.linuxfoundation.org/tc-docs/certification/tips-cka-and-ckad#acceptable-testing-location)
