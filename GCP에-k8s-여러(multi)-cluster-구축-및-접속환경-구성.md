@@ -2,7 +2,6 @@
 ***
 ### 1. gcp 환경 설정
 #### 1.1 계정 생성 (상세설명 생략)  
-* gcp 계정을 생성한다.
 #### 1.2 pc에 gcp sdk 설치
 * windows : https://cloud.google.com/sdk/docs/quickstart-windows
 * macos   : https://cloud.google.com/sdk/docs/quickstart-macos
