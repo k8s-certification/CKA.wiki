@@ -21,7 +21,7 @@
   * ``` gcloud compute instances create  cka-console --zone=us-central1-a  --machine-type=e2-medium  --image=ubuntu-1804-bionic-v20210928   --image-project=ubuntu-os-cloud   --boot-disk-size=50GB  --metadata-from-file=startup-script-url=https://raw.githubusercontent.com/k8s-certification/CKA/main/auto/cka_console_ssh.sh ```
 
 * k8s-master, k8s-worker1, hk8s-master, hk8s-worker1 생성한다. (console VM의 공개키 설정하며, master와 worker 패키지 설치한다.)
-  * ``` gcloud compute instances create k8s-master k8s-worker1 hk8s-master hk8s-worker1 --zone=us-central1-a  --machine-type=e2-medium  --image=ubuntu-1804-bionic-v20210928   --image-project=ubuntu-os-cloud   --boot-disk-size=50GB --metadata-from-file=startup-script-url=https://raw.githubusercontent.com/k8s-certification/CKA/main/auto/k8s_node_ssh.sh```
+  * ``` gcloud compute instances create k8s-master k8s-worker1 hk8s-master hk8s-worker1 --zone=us-central1-a  --machine-type=e2-medium  --image=ubuntu-1804-bionic-v20210928   --image-project=ubuntu-os-cloud   --boot-disk-size=50GB --metadata-from-file=startup-script-url=https://raw.githubusercontent.com/k8s-certification/CKA/main/auto/k8s_node_ssh.sh ```
 
   * 수행결과 
   <pre><code>   NAME             ZONE       MACHINE_TYPE  PREEMPTIBLE  INTERNAL_IP  EXTERNAL_IP     STATUS
@@ -43,7 +43,7 @@
   ```
 
 * Console VM에서 각 k8s node(k8s-master, k8s-worker1, hk8s-master, hk8s-worker1) 접속을 확인한다.
-  * `ssh k8s-master`, ssh k8s-worker1`, ....
+  * ```ssh k8s-master, ssh k8s-worker1, ....```
 
 
 ### 3. k8s 클러스터 구축 확인 및 여러(multi) cluster 접속환경 구축
@@ -51,10 +51,10 @@
 #### 3.1 k8s 클러스터 구축 확인 및 join 
 * Console VM에서  명령 수행을 디폴트로 한다.
 * 각 master에 설치여부 및 상태를 확인하고, worker node에 join 명령어를 수행한다.
-  * `ssh k8s-master "sudo kubectl get node"`
-  * `ssh k8s-master "sudo cat ~root/join_token" > k8s-master-join`
-  * `ssh k8s-worker1 "sudo $( cat k8s-master-join)"`
-  * `ssh k8s-master "sudo kubectl get node"`
+  * `ssh k8s-master "sudo kubectl get node"` 명령어로 초기 설치확인한다.
+  * `ssh k8s-master "sudo cat ~root/join_token" > k8s-master-join` join 명령어 추출한다.
+  * `ssh k8s-worker1 "sudo $( cat k8s-master-join)"` worker node에 join 명령어 수행한다.
+  * `ssh k8s-master "sudo kubectl get node"` join된 node상태 조회한다.
 * hk8s cluster 설치여부 및 상태를 확인하고, worker node에 join 명령어를 수행한다.
   * `ssh hk8s-master "sudo kubectl get node"`
   * `ssh hk8s-master "sudo cat ~root/join_token" > hk8s-master-join`
@@ -72,4 +72,4 @@
 
 * 아래 명령어로 여러 cluster 접속환경이 구성되었는지 확인한다.
   * `kubectl config get-contexts`
-  * 잘 안되었을 경우, 다운받은 스크립트 내용을 참조하여 구성해본다. (참조 : https://github.com/k8s-certification/CKA/wiki/CKA-%ED%99%98%EA%B2%BD-%EA%B5%AC%EC%B6%95---Step-By-Step)
+  * 잘 안되었을 경우, 다운받은 스크립트 내용을 참조하여 구성해본다. ([참고URL](https://github.com/k8s-certification/CKA/wiki/CKA-%ED%99%98%EA%B2%BD-%EA%B5%AC%EC%B6%95---Step-By-Step) )
