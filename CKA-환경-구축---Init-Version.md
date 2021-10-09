@@ -1,4 +1,4 @@
-## GCP에 k8s 여러(multi) cluster 구축 및 접속환경 구성
+## GCP에 k8s 여러(multi) cluster 구축 및 접속환경 구성 - Init Version
 
 ***
 ### 1. gcp 환경 설정
