@@ -55,11 +55,8 @@
   * `ssh k8s-master "sudo cat ~root/join_token" > k8s-master-join` join 명령어 추출한다.
   * `ssh k8s-worker1 "sudo $( cat k8s-master-join)"` worker node에 join 명령어 수행한다.
   * `ssh k8s-master "sudo kubectl get node"` join된 node상태 조회한다.
-* hk8s cluster 설치여부 및 상태를 확인하고, worker node에 join 명령어를 수행한다.
-  * `ssh hk8s-master "sudo kubectl get node"`
-  * `ssh hk8s-master "sudo cat ~root/join_token" > hk8s-master-join`
-  * `ssh hk8s-worker1 "sudo $( cat hk8s-master-join)"`
-  * `ssh hk8s-master "sudo kubectl get node"`
+* hk8s cluster 설치여부 및 상태를 확인하고, 위와 같이 worker node에 join 명령어를 수행한다.
+
 
 #### 3.2 여러(multi) cluster 접속환경 구축
 * 현재 생성된 클러스터에 Console VM에서 kubectl 명령 수행이 되지 않는다. (설정을 아직 안했음)
