@@ -18,10 +18,12 @@
 ### 2. VM 생성 및 k8s 클러스터 설정
 #### 2.1 VM 생성 
 * cka-console VM 생성한다. (ubuntu 계정의 rsa 키 생성하여 웹서버를 뛰워 k8s node VM 생성되면서 공개키를 가져갈 수 있게 한다.)
-  * ``` gcloud compute instances create  cka-console --zone=us-central1-a  --machine-type=e2-medium  --image=ubuntu-1804-bionic-v20210928   --image-project=ubuntu-os-cloud   --boot-disk-size=50GB  --metadata-from-file=startup-script-url=https://raw.githubusercontent.com/k8s-certification/CKA/main/auto/cka_console_ssh.sh ```
+  * `curl -LO https://raw.githubusercontent.com/k8s-certification/CKA/main/auto/cka_console_ssh.sh` 다운로드
+  * ``` gcloud compute instances create  cka-console --zone=us-central1-a  --machine-type=e2-medium  --image=ubuntu-1804-bionic-v20210928   --image-project=ubuntu-os-cloud   --boot-disk-size=50GB  --metadata-from-file=startup-script=.\cka_console_ssh.sh ```
 
 * k8s-master, k8s-worker1, hk8s-master, hk8s-worker1 생성한다. (console VM의 공개키 설정하며, master와 worker 패키지 설치한다.)
-  * ``` gcloud compute instances create k8s-master k8s-worker1 hk8s-master hk8s-worker1 --zone=us-central1-a  --machine-type=e2-medium  --image=ubuntu-1804-bionic-v20210928   --image-project=ubuntu-os-cloud   --boot-disk-size=50GB --metadata-from-file=startup-script-url=https://raw.githubusercontent.com/k8s-certification/CKA/main/auto/k8s_node_ssh.sh ```
+  * `curl -LO https://raw.githubusercontent.com/k8s-certification/CKA/main/auto/k8s_node_ssh.sh` 다운로드
+  * ``` gcloud compute instances create k8s-master k8s-worker1 hk8s-master hk8s-worker1 --zone=us-central1-a  --machine-type=e2-medium  --image=ubuntu-1804-bionic-v20210928   --image-project=ubuntu-os-cloud   --boot-disk-size=50GB --metadata-from-file=startup-script=.\k8s_node_ssh.sh` ```
 
   * 수행결과 
   <pre><code>   NAME             ZONE       MACHINE_TYPE  PREEMPTIBLE  INTERNAL_IP  EXTERNAL_IP     STATUS
