@@ -53,10 +53,10 @@
 #### 3.1 k8s 클러스터 구축 확인 및 join 
 * Console VM에서  명령 수행을 디폴트로 한다.
 * 각 master에 설치여부 및 상태를 확인하고, worker node에 join 명령어를 수행한다.
-  * `ssh k8s-master "sudo kubectl get node"` 명령어로 초기 설치확인한다.
-  * `ssh k8s-master "sudo cat ~root/join_token" > k8s-master-join` join 명령어 추출한다.
-  * `ssh k8s-worker1 "sudo $( cat ./k8s-master-join)"` worker node에 join 명령어 수행한다.
-  * `ssh k8s-master "sudo kubectl get node"` join된 node상태 조회한다.
+  * `ssh k8s-master "sudo -i kubectl get node"` 명령어로 초기 설치확인한다.
+  * `ssh k8s-master "sudo -i cat ~root/join_token" > k8s-master-join` join 명령어 추출한다.
+  * `ssh k8s-worker1 "sudo -i $( cat ./k8s-master-join)"` worker node에 join 명령어 수행한다.
+  * `ssh k8s-master "sudo -i kubectl get node"` join된 node상태 조회한다.
 * hk8s cluster 설치여부 및 상태를 확인하고, 위와 같이 worker node에 join 명령어를 수행한다.
 
 
