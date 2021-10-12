@@ -24,20 +24,21 @@
 * cka-console VM 생성한다. 
   * **start-script**는 VM 생성된 후, ubuntu 계정의 rsa 키 생성하여 웹서버를 뛰워 k8s node VM 생성되면서 공개키를 가져갈 수 있게 구성합니다.
   * `curl -LO https://raw.githubusercontent.com/k8s-certification/CKA/main/auto/cka_console_ssh.sh` **start-script** 다운로드
-  * ``` gcloud compute instances create  cka-console --zone=us-central1-a  --machine-type=e2-medium  --image=ubuntu-1804-bionic-v20210928   --image-project=ubuntu-os-cloud   --boot-disk-size=50GB  --metadata-from-file=startup-script=.\cka_console_ssh.sh ```
+  * ``` gcloud compute instances create  cka-console --zone=us-central1-a  --machine-type=e2-medium  --image=ubuntu-1804-bionic-v20210928   --image-project=ubuntu-os-cloud   --boot-disk-size=50GB  --metadata-from-file=startup-script=./cka_console_ssh.sh ```
 
 * k8s-master, k8s-worker1, hk8s-master, hk8s-worker1 생성한다. 
   * **start-script**는 VM 생성된 후, console VM의 공개키 설정하고 master와 worker 패키지 설치를 수행합니다.
   * `curl -LO https://raw.githubusercontent.com/k8s-certification/CKA/main/auto/k8s_node_ssh.sh` **start-script** 다운로드
-  * ``` gcloud compute instances create k8s-master k8s-worker1 hk8s-master hk8s-worker1 --zone=us-central1-a  --machine-type=e2-medium  --image=ubuntu-1804-bionic-v20210928   --image-project=ubuntu-os-cloud   --boot-disk-size=50GB --metadata-from-file=startup-script=.\k8s_node_ssh.sh` ```
+  * ``` gcloud compute instances create k8s-master k8s-worker1 hk8s-master hk8s-worker1 --zone=us-central1-a  --machine-type=e2-medium  --image=ubuntu-1804-bionic-v20210928   --image-project=ubuntu-os-cloud   --boot-disk-size=50GB --metadata-from-file=startup-script=./k8s_node_ssh.sh` ```
 
   * 수행결과 
-  <pre><code>   NAME             ZONE       MACHINE_TYPE  PREEMPTIBLE  INTERNAL_IP  EXTERNAL_IP     STATUS
+```bash
+  NAME             ZONE       MACHINE_TYPE  PREEMPTIBLE  INTERNAL_IP  EXTERNAL_IP     STATUS
   k8s-master    us-central1-a    e2-medium                  10.128.0.3  34.68.238.103   RUNNING
   k8s-worker1   us-central1-a    e2-medium                  10.128.0.4  35.239.133.59   RUNNING
   hk8s-master   us-central1-a    e2-medium                  10.128.0.5  34.66.52.180    RUNNING
   hk8s-worker1  us-central1-a    e2-medium                  10.128.0.6  35.225.10.244   RUNNING
-</code></pre>
+```
 
 #### 2.2 Console VM에서 ssh 연결을 확인한다.
 * Console VM (cka-console)에 접속하여 /etc/hosts 파일 수정한다.
