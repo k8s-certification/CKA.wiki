@@ -42,7 +42,10 @@ curl -LO https://raw.githubusercontent.com/k8s-certification/CKA/main/auto/k8s_n
 ```
   * k8s node VM 생성
 ``` 
-gcloud compute instances create k8s-master k8s-worker1 hk8s-master hk8s-worker1 --zone=us-central1-a  --machine-type=e2-medium  --image=ubuntu-1804-bionic-v20210928   --image-project=ubuntu-os-cloud   --boot-disk-size=50GB --metadata-from-file=startup-script=./k8s_node_ssh.sh` 
+gcloud compute instances create k8s-master k8s-worker1 hk8s-master hk8s-worker1 \
+--zone=us-central1-a  --machine-type=e2-medium  --image=ubuntu-1804-bionic-v20210928   \
+--image-project=ubuntu-os-cloud   --boot-disk-size=50GB \
+--metadata-from-file=startup-script=./k8s_node_ssh.sh` 
 ```
 
   * 수행결과 
