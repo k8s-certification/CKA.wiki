@@ -1,4 +1,8 @@
-## GCP에 k8s 여러(multi) cluster 구축 및 접속환경 구성
+### GCP에 k8s 여러(multi) cluster 구축 및 접속환경 구성
+* CKA 시험환경은 현재(2021.10.12) 6개 클러스터로 구성되어 있습니다. ([참고URL](https://docs.linuxfoundation.org/tc-docs/certification/tips-cka-and-ckad#cka-and-ckad-environment))
+* 시험환경과 비슷한 환경을 구성해 학습한다면, 시험시에 많은 도움이 될 것으로 생각됩니다.
+* **간단하게 두 클러스터와 두 클러스터에 접속할 수 있는 환경 구축에 대하여 본 문서에서 가이드 하였습니다.**
+* 각자의 환경에 맞추어 작업해도 (worker를 2개를 늘리거나, 클러스터 갯수를 더 늘리거나) 재미있을 것 같습니다.
 
 ***
 ### 1. gcp 환경 설정
@@ -17,12 +21,14 @@
 
 ### 2. VM 생성 및 k8s 클러스터 설정
 #### 2.1 VM 생성 
-* cka-console VM 생성한다. (ubuntu 계정의 rsa 키 생성하여 웹서버를 뛰워 k8s node VM 생성되면서 공개키를 가져갈 수 있게 한다.)
-  * `curl -LO https://raw.githubusercontent.com/k8s-certification/CKA/main/auto/cka_console_ssh.sh` 다운로드
+* cka-console VM 생성한다. 
+  * **start-script**는 VM 생성된 후, ubuntu 계정의 rsa 키 생성하여 웹서버를 뛰워 k8s node VM 생성되면서 공개키를 가져갈 수 있게 구성합니다.
+  * `curl -LO https://raw.githubusercontent.com/k8s-certification/CKA/main/auto/cka_console_ssh.sh` **start-script** 다운로드
   * ``` gcloud compute instances create  cka-console --zone=us-central1-a  --machine-type=e2-medium  --image=ubuntu-1804-bionic-v20210928   --image-project=ubuntu-os-cloud   --boot-disk-size=50GB  --metadata-from-file=startup-script=.\cka_console_ssh.sh ```
 
-* k8s-master, k8s-worker1, hk8s-master, hk8s-worker1 생성한다. (console VM의 공개키 설정하며, master와 worker 패키지 설치한다.)
-  * `curl -LO https://raw.githubusercontent.com/k8s-certification/CKA/main/auto/k8s_node_ssh.sh` 다운로드
+* k8s-master, k8s-worker1, hk8s-master, hk8s-worker1 생성한다. 
+  * **start-script**는 VM 생성된 후, console VM의 공개키 설정하고 master와 worker 패키지 설치를 수행합니다.
+  * `curl -LO https://raw.githubusercontent.com/k8s-certification/CKA/main/auto/k8s_node_ssh.sh` **start-script** 다운로드
   * ``` gcloud compute instances create k8s-master k8s-worker1 hk8s-master hk8s-worker1 --zone=us-central1-a  --machine-type=e2-medium  --image=ubuntu-1804-bionic-v20210928   --image-project=ubuntu-os-cloud   --boot-disk-size=50GB --metadata-from-file=startup-script=.\k8s_node_ssh.sh` ```
 
   * 수행결과 
@@ -50,19 +56,15 @@
 
 ### 3. k8s 클러스터 구축 확인 및 여러(multi) cluster 접속환경 구축
 
-#### 3.1 k8s 클러스터 구축 확인 및 join 
-* Console VM에서  명령 수행을 디폴트로 한다.
-* 각 master에 설치여부 및 상태를 확인하고, worker node에 join 명령어를 수행한다.
-  * `ssh k8s-master "sudo -i kubectl get node"` 명령어로 초기 설치확인한다.
-  * `ssh k8s-master "sudo -i cat ~root/join_token" > k8s-master-join` join 명령어 추출한다.
-  * `ssh k8s-worker1 "sudo -i $( cat ./k8s-master-join)"` worker node에 join 명령어 수행한다.
-  * `ssh k8s-master "sudo -i kubectl get node"` join된 node상태 조회한다.
-* hk8s cluster 설치여부 및 상태를 확인하고, 위와 같이 worker node에 join 명령어를 수행한다.
+#### 3.1 k8s 클러스터 구축 확인 
+* Console VM에서 클러스터-Master 구축 확인을 수행한다. 
+  * `ssh k8s-master  "sudo -i kubectl get node"`  또는 `ssh k8s-master "sudo -i cat ~root/join_token"` 
+  * `ssh k8s-worker1 "cat end_worker.txt ` 
+  * `ssh hk8s-master "sudo -i kubectl get node"` 또는 `ssh hk8s-master "sudo -i cat ~root/join_token"` 
+  * `ssh hk8s-worker1 "cat end_worker.txt ` 
 
 
 #### 3.2 여러(multi) cluster 접속환경 구축
-* 현재 생성된 클러스터에 Console VM에서 kubectl 명령 수행이 되지 않는다. (설정을 아직 안했음)
-  * `kubectl get node` 로 확인
 
 * 자동 구성 스크립트를 다운로드 받아 권한 수정하여 수행한다.
   * `curl -LO https://raw.githubusercontent.com/k8s-certification/CKA/main/auto/access_multi_k8s.sh`
@@ -72,3 +74,8 @@
 * 아래 명령어로 여러 cluster 접속환경이 구성되었는지 확인한다.
   * `kubectl config get-contexts`
   * 잘 안되었을 경우, 다운받은 스크립트 내용을 참조하여 구성해본다. ([참고URL](https://github.com/k8s-certification/CKA/wiki/CKA-%ED%99%98%EA%B2%BD-%EA%B5%AC%EC%B6%95---Step-By-Step) )
+  * 스크립트 파일에는 worker join 하는 부분도 포함되어 있다. ( worker join 안 되었을 경우 아래 절차로 수행한다.)
+    * `ssh k8s-master "sudo -i cat ~root/join_token" > k8s-master-join` join 명령어 추출한다.
+    * `ssh k8s-worker1 "sudo -i $( cat ./k8s-master-join)"` worker node에 join 명령어 수행한다.
+    * `ssh hk8s-master "sudo -i cat ~root/join_token" > k8s-master-join` join 명령어 추출한다.
+    * `ssh hk8s-worker1 "sudo -i $( cat ./k8s-master-join)"` worker node에 join 명령어 수행한다.
