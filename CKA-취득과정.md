@@ -1,9 +1,9 @@
 ### 1. 강의 수강 
-* Udemy 강의( k8s강의 및 lab과 모의시험 지원 ) : [관련링크](https://www.udemy.com/course/certified-kubernetes-administrator-with-practice-tests/)
-* 따배꾸 유튜브 강의 추천 ( 우리말 강의와 풍부한 예제를 github로 제공) : [관련링크](https://www.youtube.com/watch?v=6n5obRKsCRQ&list=PLApuRlvrZKohaBHvXAOhUD-RxD0uQ3z0c&index=1 )
+* [Udemy 강의](https://www.udemy.com/course/certified-kubernetes-administrator-with-practice-tests/) ( k8s강의 및 lab과 모의시험 지원 ) : 
+* [따배꾸 유튜브 강의](https://www.youtube.com/watch?v=6n5obRKsCRQ&list=PLApuRlvrZKohaBHvXAOhUD-RxD0uQ3z0c&index=1 ) 추천 ( 우리말 강의와 풍부한 예제를 github로 제공) : 
 
 ### 2.시험 구매 
-* 시험구매 : [관련링크](https://training.linuxfoundation.org/certification/certified-kubernetes-administrator-cka/)
+* [시험구매](https://training.linuxfoundation.org/certification/certified-kubernetes-administrator-cka/)
   * 시험할인 쿠폰은 google에서 검색하여 이용
 * 시험예약 ( dashboard에서 시험예약버튼 클릭 시 대행사이트로 이동함)
   * https://trainingportal.linuxfoundation.org/learn/dashboard
