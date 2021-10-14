@@ -82,9 +82,9 @@ ssh hk8s-worker1
 #### 3.1 k8s 클러스터 구축 확인 
 * Console VM에서 클러스터-Master 구축 확인을 수행한다. 
   * `ssh k8s-master "kubectl get node"`
-  * `ssh k8s-worker1 "cat end_worker.txt ` 
+  * `ssh k8s-worker1 "cat end_worker.txt" ` 
   * `ssh hk8s-master "kubectl get node"`
-  * `ssh hk8s-worker1 "cat end_worker.txt ` 
+  * `ssh hk8s-worker1 "cat end_worker.txt"` ` 
 
 
 #### 3.2 여러(multi) cluster 접속환경 구축
