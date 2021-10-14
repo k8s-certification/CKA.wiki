@@ -95,7 +95,7 @@ ssh hk8s-worker1
 
 #### 3.2 여러(multi) cluster 접속환경 구축
 
-* cka-console 설치과정에서 다운로드 받은 자동 구성 스크립트를 수행하여 Multi Cluster 접속환경을 구성한다.
+* cka-console에서 설치과정에서 다운로드 받은 자동 구성 스크립트를 수행하여 Multi Cluster 접속환경을 구성한다.
 ```
 ./access_multi_k8s.sh
 ```
@@ -104,7 +104,7 @@ ssh hk8s-worker1
   * `kubectl config get-contexts`
   * 잘 안되었을 경우, 다운받은 스크립트 내용을 참조하여 구성해본다. ([참고URL](https://github.com/k8s-certification/CKA/wiki/CKA-%ED%99%98%EA%B2%BD-%EA%B5%AC%EC%B6%95---Step-By-Step) )
   * 스크립트 파일에는 worker join 하는 부분도 포함되어 있다. ( worker join 안 되었을 경우 아래 절차로 수행한다.)
-    * `ssh k8s-master "sudo -i cat ~root/join_token" > k8s-master-join` join 명령어 추출한다.
-    * `ssh k8s-worker1 "sudo -i $( cat ./k8s-master-join)"` worker node에 join 명령어 수행한다.
-    * `ssh hk8s-master "sudo -i cat ~root/join_token" > k8s-master-join` join 명령어 추출한다.
-    * `ssh hk8s-worker1 "sudo -i $( cat ./k8s-master-join)"` worker node에 join 명령어 수행한다.
+    * `ssh k8s-master "sudo cat ~root/join_token" > k8s-master-join` join 명령어 추출한다.
+    * `ssh k8s-worker1 "sudo $( cat ./k8s-master-join)"` worker node에 join 명령어 수행한다.
+    * `ssh hk8s-master "sudo cat ~root/join_token" > k8s-master-join` join 명령어 추출한다.
+    * `ssh hk8s-worker1 "sudo $( cat ./k8s-master-join)"` worker node에 join 명령어 수행한다.
