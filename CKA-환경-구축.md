@@ -13,10 +13,8 @@
 #### 1.3 pc에서 gcp login
 * cmd 창에서 `gcloud auth login` 수행
 * 팝업되는 browser에서 로그인 수행
-#### 1.4 default project로 project 설정
+#### 1.4 default project 사용 ( 다른 프로젝트 이용시에는 gcloud config set project ... 사용)
 * 프로젝트 리스트 조회 `gcloud projects lists`
-* 프로젝트 설정 `gcloud config set project #projectid` --> example : `gcloud config set project lucky-science-326007`
-* 설정프로젝트 확인 `gcloud config list`
 ***
 
 ### 2. VM 생성 및 k8s 클러스터 설정
@@ -29,9 +27,7 @@ curl -LO https://raw.githubusercontent.com/k8s-certification/CKA/main/auto/cka_c
 ```
   * console VM 생성
 ```bash
-gcloud compute instances create  cka-console --zone=us-central1-a  --machine-type=e2-medium  \
---image=ubuntu-1804-bionic-v20210928   --image-project=ubuntu-os-cloud   --boot-disk-size=50GB  \
---metadata-from-file=startup-script=./cka_console_ssh.sh 
+gcloud compute instances create  cka-console --zone=us-central1-a  --machine-type=e2-medium --image=ubuntu-1804-bionic-v20210928   --image-project=ubuntu-os-cloud   --boot-disk-size=50GB  --metadata-from-file=startup-script=./cka_console_ssh.sh 
 ```
 
 * k8s-master, k8s-worker1, hk8s-master, hk8s-worker1 생성한다. 
@@ -42,10 +38,7 @@ curl -LO https://raw.githubusercontent.com/k8s-certification/CKA/main/auto/k8s_n
 ```
   * k8s node VM 생성
 ``` 
-gcloud compute instances create k8s-master k8s-worker1 hk8s-master hk8s-worker1 \
---zone=us-central1-a  --machine-type=e2-medium  --image=ubuntu-1804-bionic-v20210928   \
---image-project=ubuntu-os-cloud \
---metadata-from-file=startup-script=./k8s_node_ssh.sh
+gcloud compute instances create k8s-master k8s-worker1 hk8s-master hk8s-worker1 --zone=us-central1-a  --machine-type=e2-medium  --image=ubuntu-1804-bionic-v20210928   --image-project=ubuntu-os-cloud --metadata-from-file=startup-script=./k8s_node_ssh.sh
 ```
 
   * 수행결과 
