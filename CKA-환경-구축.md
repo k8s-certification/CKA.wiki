@@ -44,8 +44,8 @@ curl -LO https://raw.githubusercontent.com/k8s-certification/CKA/main/auto/k8s_n
 ``` 
 gcloud compute instances create k8s-master k8s-worker1 hk8s-master hk8s-worker1 \
 --zone=us-central1-a  --machine-type=e2-medium  --image=ubuntu-1804-bionic-v20210928   \
---image-project=ubuntu-os-cloud   --boot-disk-size=50GB \
---metadata-from-file=startup-script=./k8s_node_ssh.sh` 
+--image-project=ubuntu-os-cloud \
+--metadata-from-file=startup-script=./k8s_node_ssh.sh
 ```
 
   * 수행결과 
@@ -59,26 +59,37 @@ gcloud compute instances create k8s-master k8s-worker1 hk8s-master hk8s-worker1 
 
 #### 2.2 Console VM에서 ssh 연결을 확인한다.
 * Console VM (cka-console)에 접속하여 /etc/hosts 파일 수정한다.
-  * `gcloud compute ssh ubuntu@cka-console`
-  * `sudo vi ~/etc/hosts`
-  ```
-  10.128.0.3 k8s-master
-  10.128.0.4 k8s-worker1
-  10.128.0.5 hk8s-master
-  10.128.0.6 hk8s-worker1
-  ```
+```
+gcloud compute ssh ubuntu@cka-console
+```
+
+```
+cat << EOF | sudo tee -a /etc/hosts
+10.128.0.3 k8s-master
+10.128.0.4 k8s-worker1
+10.128.0.5 hk8s-master
+10.128.0.6 hk8s-worker1
+EOF
+```
+
 
 * Console VM에서 각 k8s node(k8s-master, k8s-worker1, hk8s-master, hk8s-worker1) 접속을 확인한다.
-  * ```ssh k8s-master, ssh k8s-worker1, ....```
+```
+ssh k8s-master
+ssh k8s-worker1 
+ssh hk8s-master
+ssh hk8s-worker1
+...
+```
 
 
 ### 3. k8s 클러스터 구축 확인 및 여러(multi) cluster 접속환경 구축
 
 #### 3.1 k8s 클러스터 구축 확인 
 * Console VM에서 클러스터-Master 구축 확인을 수행한다. 
-  * `ssh k8s-master  "sudo -i kubectl get node"`  또는 `ssh k8s-master "sudo -i cat ~root/join_token"` 
+  * `ssh k8s-master "kubectl get node"`  또는 `ssh k8s-master "sudo cat ~root/join_token"` 
   * `ssh k8s-worker1 "cat end_worker.txt ` 
-  * `ssh hk8s-master "sudo -i kubectl get node"` 또는 `ssh hk8s-master "sudo -i cat ~root/join_token"` 
+  * `ssh hk8s-master "kubectl get node"` 또는 `ssh hk8s-master "sudo cat ~root/join_token"` 
   * `ssh hk8s-worker1 "cat end_worker.txt ` 
 
 
