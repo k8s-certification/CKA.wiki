@@ -95,10 +95,10 @@ ssh hk8s-worker1
 
 #### 3.2 여러(multi) cluster 접속환경 구축
 
-* 자동 구성 스크립트를 다운로드 받아 권한 수정하여 수행한다.
-  * `curl -LO https://raw.githubusercontent.com/k8s-certification/CKA/main/auto/access_multi_k8s.sh`
-  * `chmod 755 access_multi_k8s.sh`
-  * `./access_multi_k8s.sh`
+* cka-console 설치과정에서 다운로드 받은 자동 구성 스크립트를 수행하여 Multi Cluster 접속환경을 구성한다.
+```
+./access_multi_k8s.sh
+```
 
 * 아래 명령어로 여러 cluster 접속환경이 구성되었는지 확인한다.
   * `kubectl config get-contexts`
