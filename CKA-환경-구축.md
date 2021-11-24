@@ -14,8 +14,8 @@
 * cmd 창에서 `gcloud auth login` 수행
 * 팝업되는 browser에서 로그인 수행
 #### 1.4 default project 사용
-* 프로젝트 리스트 조회 `gcloud projects lists`
-* 다른 프로젝트 이용시에는 gcloud config set project ... 사용
+* 프로젝트 리스트 조회 `gcloud projects list`
+* 프로젝트 설정 gcloud config set project #project_id
 ***
 
 ### 2. VM 생성 및 k8s 클러스터 설정
@@ -102,3 +102,30 @@ ssh hk8s-worker1
     * `ssh k8s-worker1 "sudo $( cat ./k8s-master-join)"` worker node에 join 명령어 수행한다.
     * `ssh hk8s-master "sudo cat ~root/join_token" > k8s-master-join` join 명령어 추출한다.
     * `ssh hk8s-worker1 "sudo $( cat ./k8s-master-join)"` worker node에 join 명령어 수행한다.
+
+#### 3.3 생성된 VM의 startup-script를 삭제한다. 
+gcloud command 이용
+```
+gcloud compute instances  remove-metadata cka-console   --keys=startup-script
+gcloud compute instances  remove-metadata k8s-master   --keys=startup-script
+gcloud compute instances  remove-metadata k8s-worker1  --keys=startup-script
+gcloud compute instances  remove-metadata hk8s-master   --keys=startup-script
+gcloud compute instances  remove-metadata hk8s-worker1  --keys=startup-script
+```
+
+### 기타 (gcloud command )
+```
+gcloud auth login 
+gcloud auth list
+gcloud config set account ...
+gcloud projects list
+gcloud config set project ...
+gcloud auth login  <-- 추가적인 계정 로그인...
+
+gcloud compute instances delete cka-console k8s-master k8s-worker1   hk8s-worker1
+gcloud compute instances start cka-console k8s-master k8s-worker1 hk8s-master hk8s-worker1 hk8s-worker2
+gcloud compute instances stop cka-console k8s-master k8s-worker1 hk8s-master hk8s-worker1
+gcloud compute instances delete cka-console k8s-master k8s-worker1 hk8s-master hk8s-worker1
+gcloud compute instances  list
+gcloud compute  ssh User@cka-console
+```
