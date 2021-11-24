@@ -19,28 +19,34 @@
 ***
 
 ### 2. VM 생성 및 k8s 클러스터 설정
+#### 2.0 Cloud Nat 생성
+* https://console.cloud.google.com/net-services/nat
+* 
 #### 2.1 VM 생성 
 * cka-console VM 생성한다. 
-  * **start-script**는 VM 생성된 후, ubuntu 계정의 rsa 키 생성하여 웹서버를 뛰워 k8s node VM 생성되면서 공개키를 가져갈 수 있게 구성합니다.
-  * **start-script** 다운로드
 ```bash
 curl -LO https://raw.githubusercontent.com/k8s-certification/CKA/main/auto/cka_console_ssh.sh
 ```
-  * console VM 생성
 ```bash
 gcloud compute instances create  cka-console --zone=us-central1-a  --machine-type=e2-medium --image=ubuntu-1804-bionic-v20210928   --image-project=ubuntu-os-cloud   --boot-disk-size=50GB  --metadata-from-file=startup-script=./cka_console_ssh.sh 
 ```
+  * **start-script**는 VM 생성된 후, ubuntu 계정의 rsa 키 생성하여 웹서버를 뛰워 k8s node VM 생성되면서 공개키를 가져갈 수 있게 구성합니다.
+
 
 * k8s-master, k8s-worker1, hk8s-master, hk8s-worker1 생성한다. 
-  * **start-script**는 VM 생성된 후, console VM의 공개키 설정하고 master와 worker 패키지 설치를 수행합니다.
-  * **start-script** 다운로드
 ```
 curl -LO https://raw.githubusercontent.com/k8s-certification/CKA/main/auto/k8s_node_ssh.sh
 ```
-  * k8s node VM 생성
 ``` 
-gcloud compute instances create k8s-master k8s-worker1 hk8s-master hk8s-worker1 --zone=us-central1-a  --machine-type=e2-medium  --image=ubuntu-1804-bionic-v20210928   --image-project=ubuntu-os-cloud --metadata-from-file=startup-script=./k8s_node_ssh.sh
+gcloud compute instances create k8s-master hk8s-master --zone=us-central1-a --no-address  --machine-type=e2-medium  --image=ubuntu-1804-bionic-v20211115 --image-project=ubuntu-os-cloud --metadata-from-file=startup-script=./k8s_node_ssh.sh
 ```
+``` 
+gcloud compute instances create k8s-worker1 hk8s-worker1 --zone=us-central1-a  --machine-type=e2-medium  --image=ubuntu-1804-bionic-v20211115 --image-project=ubuntu-os-cloud --metadata-from-file=startup-script=./k8s_node_ssh.sh
+```
+  * **start-script**는 VM 생성된 후, console VM의 공개키 설정하고 master와 worker 패키지 설치를 수행합니다.
+  * **free-tier의 경우 4개의 public ip만 제공되어 master쪽의 --no-address를 두어 public ip가 붙지 않도록 한다. (사전에 cloud nat가 설정되어야 함)
+  * ** https://console.cloud.google.com/net-services/nat
+
 
   * 수행결과 
 ```bash
