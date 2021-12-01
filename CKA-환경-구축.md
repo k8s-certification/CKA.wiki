@@ -66,15 +66,6 @@ gcloud compute instances create k8s-worker1 hk8s-worker1 --zone=us-central1-a  -
 gcloud compute ssh ubuntu@cka-console
 ```
 
-```
-cat << EOF | sudo tee -a /etc/hosts
-10.128.0.3 k8s-master
-10.128.0.4 k8s-worker1
-10.128.0.5 hk8s-master
-10.128.0.6 hk8s-worker1
-EOF
-```
-
 
 * Console VM에서 각 k8s node(k8s-master, k8s-worker1, hk8s-master, hk8s-worker1) 접속을 확인한다.
 ```
