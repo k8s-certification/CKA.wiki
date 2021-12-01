@@ -28,7 +28,10 @@
 curl -LO https://raw.githubusercontent.com/k8s-certification/CKA/main/auto/cka_console_ssh.sh
 ```
 ```bash
-gcloud compute instances create  cka-console --zone=us-central1-a  --machine-type=e2-medium --image=ubuntu-1804-bionic-v20210928   --image-project=ubuntu-os-cloud   --boot-disk-size=50GB  --metadata-from-file=startup-script=./cka_console_ssh.sh 
+gcloud compute instances create cka-console   \
+	--zone=us-central1-a --machine-type=e2-medium \
+	--image=ubuntu-1804-bionic-v20211115 --image-project=ubuntu-os-cloud  \
+	--metadata-from-file=startup-script=cka_console_ssh.sh
 ```
   * **start-script**는 VM 생성된 후, ubuntu 계정의 rsa 키 생성하여 웹서버를 뛰워 k8s node VM 생성되면서 공개키를 가져갈 수 있게 구성합니다.
 
