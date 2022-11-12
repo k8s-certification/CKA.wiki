@@ -30,7 +30,7 @@ curl -LO https://raw.githubusercontent.com/k8s-certification/CKA/main/auto/cka_c
 ```bash
 gcloud compute instances create cka-console   \
 	--zone=us-central1-a --machine-type=e2-medium \
-	--image=ubuntu-1804-bionic-v20211115 --image-project=ubuntu-os-cloud  \
+	--image=ubuntu-2004-focal-v20221018 --image-project=ubuntu-os-cloud  \
 	--metadata-from-file=startup-script=cka_console_ssh.sh
 ```
   * **start-script**는 VM 생성된 후, ubuntu 계정의 rsa 키 생성하여 웹서버를 뛰워 k8s node VM 생성되면서 공개키를 가져갈 수 있게 구성합니다.
@@ -41,10 +41,10 @@ gcloud compute instances create cka-console   \
 curl -LO https://raw.githubusercontent.com/k8s-certification/CKA/main/auto/k8s_node_ssh.sh
 ```
 ``` 
-gcloud compute instances create k8s-master hk8s-master --zone=us-central1-a  --machine-type=e2-medium  --image=ubuntu-1804-bionic-v20211115 --image-project=ubuntu-os-cloud --metadata-from-file=startup-script=./k8s_node_ssh.sh
+gcloud compute instances create k8s-master hk8s-master --zone=us-central1-a  --machine-type=e2-medium  --image=ubuntu-2004-focal-v20221018 --boot-disk-size=100GB --image-project=ubuntu-os-cloud --metadata-from-file=startup-script=./k8s_node_ssh.sh
 ```
 ``` 
-gcloud compute instances create k8s-worker1 hk8s-worker1 --zone=us-central1-a  --no-address  --machine-type=e2-medium  --image=ubuntu-1804-bionic-v20211115 --image-project=ubuntu-os-cloud --metadata-from-file=startup-script=./k8s_node_ssh.sh
+gcloud compute instances create k8s-worker1 hk8s-worker1 --zone=us-central1-a  --no-address  --machine-type=e2-medium  --image=ubuntu-2004-focal-v20221018 --boot-disk-size=100GB --image-project=ubuntu-os-cloud --metadata-from-file=startup-script=./k8s_node_ssh.sh
 ```
   * **start-script**는 VM 생성된 후, console VM의 공개키 설정하고 master와 worker 패키지 설치를 수행합니다.
   * **free-tier의 경우 4개의 public ip만 제공되어 master쪽의 --no-address를 두어 public ip가 붙지 않도록 한다. (사전에 cloud nat가 설정되어야 함)
